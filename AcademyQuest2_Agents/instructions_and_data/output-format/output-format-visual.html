@@ -85,6 +85,32 @@ p{margin:0 0 var(--space-3)}
 .fcards .gloss{margin-block-start:var(--space-3);background:var(--surface-mint);border-radius:var(--radius-sm);padding:var(--space-2) var(--space-3);color:var(--text);font-size:var(--fs-sm)}
 @media (max-width:520px){.bot-in{gap:var(--space-3)}.avatar{width:48px;height:48px}.bubble::before{inset-block-start:14px}}
 
+
+/* avatar reactions */
+.avatar-svg .av-head{--tilt:6deg;transform-box:view-box;transform-origin:128px 172px}
+[dir="rtl"] .avatar-svg .av-head{--tilt:-6deg}
+.avatar-svg .av-eyes{transform-box:fill-box;transform-origin:center}
+.dots{display:none;gap:var(--space-1);align-items:center;margin-block-start:var(--space-1);min-height:1.2rem}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--text-muted)}
+.bot.is-typing .dots{display:inline-flex}
+.bot.is-typing .reply{display:none}
+.bot.is-typing .avatar{border-color:var(--pink);outline:3px solid var(--pink);outline-offset:2px}
+.bot.is-happy .avatar{outline:3px solid var(--a-approve);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .bot.is-typing .av-head{animation:av-bob .9s ease-in-out infinite}
+  .bot.is-typing .av-eyes{animation:av-blink 2s ease-in-out infinite}
+  .bot.is-typing .dots i{animation:av-dot 1s ease-in-out infinite}
+  .bot.is-typing .dots i:nth-child(2){animation-delay:.15s}
+  .bot.is-typing .dots i:nth-child(3){animation-delay:.3s}
+  .bot.is-happy .avatar{animation:av-hop .6s ease-out 2}
+  .bot.is-happy .av-head{animation:av-nod .6s ease-in-out 2}
+}
+@keyframes av-bob{0%,100%{transform:rotate(var(--tilt)) translateY(0)}50%{transform:rotate(var(--tilt)) translateY(-4px)}}
+@keyframes av-blink{0%,40%,100%{transform:scaleY(1)}46%,52%{transform:scaleY(.1)}}
+@keyframes av-dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes av-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+@keyframes av-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg) translateY(4px)}}
+
 /* submission diagram */
 .dg ul{list-style:none;margin:0;padding:0;padding-inline-start:var(--space-6);border-inline-start:3px solid var(--pink)}
 .dg>ul{padding-inline-start:0;border:0}
@@ -272,11 +298,12 @@ footer p{max-width:68ch}
     <path class="av-pink" d="M120 186 H136 L132 196 L138 236 L128 244 L118 236 L124 196 Z"/>
   </g>
   
+  <g class="av-head">
   <circle class="av-face" cx="128" cy="116" r="44"/>
   <circle class="av-pink" cx="98" cy="136" r="7" opacity=".6"/>
   <circle class="av-pink" cx="158" cy="136" r="7" opacity=".6"/>
-  <circle class="av-navy" cx="110" cy="126" r="5"/>
-  <circle class="av-navy" cx="146" cy="126" r="5"/>
+  <g class="av-eyes"><circle class="av-navy" cx="110" cy="126" r="5"/>
+  <circle class="av-navy" cx="146" cy="126" r="5"/></g>
   <path class="av-line" d="M108 142 Q128 162 148 142"/>
   
   <path class="av-navy" d="M76 100 C76 62 98 46 128 46 C158 46 180 62 180 100 Z"/>
@@ -287,6 +314,7 @@ footer p{max-width:68ch}
   <path class="av-pink" d="M139 68 L163 59 L158 68 L163 77 Z"/>
   <circle class="av-white" cx="128" cy="68" r="11"/>
   <circle class="av-navy" cx="128" cy="68" r="4"/>
+  </g>
 </svg>
 </div>
   <div class="bubble">
@@ -296,6 +324,7 @@ footer p{max-width:68ch}
       <ul id="cb-list" role="listbox" aria-label="קבצים" hidden></ul>
     </div>
     <p class="reply" id="cb-reply" role="status" aria-live="polite"></p>
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
   </div>
 </div></div>
 
@@ -640,7 +669,11 @@ function goCard(id){
 (function(){
   const F=FILES.map(f=>[f[0],f[1],f[5]]);
   const inp=document.getElementById("cb-in"), list=document.getElementById("cb-list"), reply=document.getElementById("cb-reply");
-  let shown=[], cur=-1;
+  let shown=[], cur=-1, idleT;
+  const bot=document.querySelector(".bot");
+  const idle=()=>{clearTimeout(idleT);bot.classList.remove("is-typing")};
+  const typing=()=>{bot.classList.remove("is-happy");bot.classList.add("is-typing");clearTimeout(idleT);idleT=setTimeout(idle,800)};
+  const happy=()=>{idle();bot.classList.remove("is-happy");void bot.offsetWidth;bot.classList.add("is-happy");setTimeout(()=>bot.classList.remove("is-happy"),1400)};
   function render(){
     const q=inp.value.trim().toLowerCase();
     shown=F.filter(f=>!q||(f[1]+" "+f[2]).toLowerCase().includes(q));
@@ -658,13 +691,13 @@ function goCard(id){
   }
   function pick(f){
     open(false); inp.value=f[1];
-    goCard(f[0]);
+    goCard(f[0]); happy();
     reply.textContent=""; reply.append("הנה: ", h("span",{class:"num",dir:"ltr"},f[1]));
   }
-  inp.addEventListener("focus",()=>{render();open(true)});
+  inp.addEventListener("focus",()=>{render();open(true);typing()});
   inp.addEventListener("click",()=>{render();open(true)});
-  inp.addEventListener("input",()=>{render();open(true)});
-  inp.addEventListener("blur",()=>open(false));
+  inp.addEventListener("input",()=>{reply.textContent="";render();open(true);typing()});
+  inp.addEventListener("blur",()=>{open(false);idle()});
   inp.addEventListener("keydown",e=>{
     if(e.key==="ArrowDown"){e.preventDefault(); if(list.hidden){render();open(true)} mark(cur+1);}
     else if(e.key==="ArrowUp"){e.preventDefault(); if(list.hidden){render();open(true)} mark(cur<0?shown.length-1:cur-1);}
