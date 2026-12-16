@@ -10,14 +10,14 @@
     "step": 2,
     "agent": "budget",
     "action": "propose",
-    "summary": "אילת בתקציב נוח",
+    "summary": "אילת, אוטובוס הלוך וטיסה חזור",
     "round": 1
   },
   {
     "step": 3,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "מסלול עם שנורקלינג וערב בר",
+    "summary": "כולל את המצפה התת-ימי",
     "round": 1
   },
   {
@@ -29,20 +29,27 @@
   },
   {
     "step": 5,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר את המסלול לתיקון אצל סוכן המסלול",
+    "round": 2
+  },
+  {
+    "step": 6,
     "agent": "itinerary",
     "action": "revise",
     "summary": "מחליף את המצפה בספא",
     "round": 2
   },
   {
-    "step": 6,
+    "step": 7,
     "agent": "accessibility",
     "action": "approve",
     "summary": "כל הפעילויות עד 8 מדרגות",
     "round": 2
   },
   {
-    "step": 7,
+    "step": 8,
     "agent": "travel_agent",
     "action": "approve",
     "summary": "התוכנית מוכנה",
