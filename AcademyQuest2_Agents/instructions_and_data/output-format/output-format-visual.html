@@ -111,6 +111,16 @@ p{margin:0 0 var(--space-3)}
 @keyframes av-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
 @keyframes av-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg) translateY(4px)}}
 
+.dgbar{display:flex;gap:var(--space-2);margin-block-end:var(--space-3)}
+.dgb{font:inherit;font-size:var(--fs-sm);font-weight:700;padding:var(--space-1) var(--space-3);border-radius:999px;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);cursor:pointer}
+.dgb:hover{background:var(--surface-soft)}
+.dgb:focus-visible,.dgd>summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.dgd>summary{list-style:none;cursor:pointer;position:relative}
+.dgd>summary::-webkit-details-marker{display:none}
+.dgd>summary .nd{padding-inline-end:calc(var(--space-3) + 1.4rem)}
+.dgd>summary::after{content:"▾";position:absolute;inset-inline-end:var(--space-3);inset-block-start:50%;transform:translateY(-50%);color:var(--pink);font-size:1.1rem;transition:transform .15s}
+.dgd:not([open])>summary::after{transform:translateY(-50%) rotate(90deg)}
+@media print{.dgbar{display:none}}
 /* submission diagram */
 .dg ul{list-style:none;margin:0;padding:0;padding-inline-start:var(--space-6);border-inline-start:3px solid var(--pink)}
 .dg>ul{padding-inline-start:0;border:0}
@@ -674,7 +684,7 @@ function goCard(id){
         {scn:[["s1","יוצאים לדרך"],["s2","סוף שבוע עמוס"],["s3","האותיות הקטנות"],["s4","דרישות ההנהלה"]]}]),
       D("yourProjectCode/","כל תיקיית הפרויקט שכתבתם",[F("README.md","חובה: איך מריצים","f-code-readme"),F(".env.example","חובה: שמות מפתחות בלי ערכים, בלי .env אמיתי","f-env")])
     ])]);
-  function chip(n,dir){return h("span",{class:"k big"+(dir?" dir":"")},n)}
+  function chip(n,dir){return h("span",dir?{class:"k big dir"}:{class:"k big",style:"direction:rtl;unicode-bidi:isolate;font-family:inherit"},n)}
   function node(x){
     if(x.scn) return h("ul",null,x.scn.map(([s,t])=>h("li",null,h("div",{class:"nd scn"},h("b",null,s+": "+t),
       linkChip("trip_plan_"+s+".json","f-out-plan"),linkChip("trace_"+s+".json","f-out-trace"),h("span",{class:"bdg auto"},AUTO)))));
@@ -682,10 +692,17 @@ function goCard(id){
     if(!x.dir&&!x.nobadge) inner.push(h("span",{class:"bdg "+(x.b===AUTO?"auto":"read")},x.b));
     const box=x.card?h("a",{class:"nd"+(x.dir?" dir":""),href:"#"+x.card,title:"מעבר להסבר על הקובץ"},inner):h("div",{class:"nd"+(x.dir?" dir":"")},inner);
     if(x.card) box.addEventListener("click",e=>{e.preventDefault();goCard(x.card)});
-    return h("li",null,box,x.kids?h("ul",null,x.kids.map(node)):null);
+    if(!x.kids) return h("li",null,box);
+    const det=h("details",{class:"dgd",open:""},h("summary",null,box),h("ul",null,x.kids.map(node)));
+    return h("li",null,det);
   }
   function linkChip(n,card){const a=h("a",{href:"#"+card,class:"k big",title:"מעבר להסבר על הקובץ"},n);a.addEventListener("click",e=>{e.preventDefault();goCard(card)});return a}
+  tree.dir=0;
   document.getElementById("dg-root").append(h("ul",null,node(tree)));
+  const setAll=o=>document.querySelectorAll("#dg-root details.dgd").forEach((d,i)=>{d.open=i===0?true:o});
+  const bar=h("div",{class:"dgbar"},h("button",{type:"button",class:"dgb"},"פתח הכול"),h("button",{type:"button",class:"dgb"},"קבץ הכול"));
+  bar.children[0].addEventListener("click",()=>setAll(true));bar.children[1].addEventListener("click",()=>setAll(false));
+  document.getElementById("dg-root").before(bar);
 })();
 
 /* file finder */
