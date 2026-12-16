@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>מבנה הקובץ שהצוות מחזיר | The Trip Quest</title>
@@ -73,7 +74,8 @@ p{margin:0 0 var(--space-3)}
 .cb li[aria-selected="true"],.cb li:hover{background:var(--chip-bg);outline:2px solid var(--focus);outline-offset:-2px}
 .cb li .k{border:0;background:transparent;padding:0;font-size:var(--fs-sm)}
 .cb li small{color:var(--text-muted)}
-.reply{margin:var(--space-2) 0 0;font-weight:700;min-height:1.7em}
+.reply{margin:var(--space-2) 0 0;font-weight:700}
+.reply:empty{margin:0}
 .flash{animation:flash 2.4s ease-out}
 @keyframes flash{0%,60%{outline:4px solid var(--pink);outline-offset:4px;background:var(--surface-soft)}100%{outline:4px solid transparent;outline-offset:4px}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none;outline:4px solid var(--pink);outline-offset:4px;background:var(--surface-soft)}}
@@ -138,6 +140,42 @@ a.nd:hover{background:var(--surface-soft)}
 .scn{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;font-size:var(--fs-sm)}
 .scn b{min-width:9rem}
 .fcards .meta{margin-block-end:var(--space-2);direction:ltr;text-align:start;unicode-bidi:isolate;font-family:var(--mono);font-size:var(--fs-xs)}
+
+.stops a,.lead a,.hint a{color:var(--text);text-underline-offset:3px;font-weight:600}
+/* hub and pages */
+.js .page{display:none}.js .page.on{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiles{list-style:none;margin:0;padding:0;padding-block:var(--space-8);display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tile{display:block;height:100%;background:var(--surface-raised);border:2px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-6);color:var(--text);text-decoration:none;transition:transform .15s ease-out,border-color .15s,box-shadow .15s}
+.tile:hover{border-color:var(--pink);box-shadow:var(--shadow-pop);transform:translateY(-2px)}
+.tile .tn{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--pink);color:var(--navy);font-weight:800;font-size:var(--fs-lg);margin-block-end:var(--space-3)}
+.tile h2{font-size:var(--fs-lg);margin-block-end:var(--space-2)}
+.tile p{margin:0;color:var(--text-muted);font-size:var(--fs-sm)}
+.tile .go{display:inline-block;margin-block-start:var(--space-3);font-weight:700}
+[dir="rtl"] .back .ico{display:inline-block;transform:scaleX(-1)}
+.pagehead{padding-block-start:var(--space-4)}
+.pagetop{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-block-end:var(--space-4)}
+.back{font-weight:700;color:var(--text);text-decoration:none;border:2px solid var(--border);border-radius:var(--radius-full);padding:var(--space-1) var(--space-4);font-size:var(--fs-sm)}
+.back:hover{background:var(--surface-soft)}
+.sn{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;margin:0;padding:0}
+.sn a{display:block;color:var(--text);text-decoration:none;border:1px solid var(--border-soft);border-radius:var(--radius-full);padding:var(--space-1) var(--space-3);font-size:var(--fs-sm)}
+.sn a:hover{background:var(--surface-soft)}
+.sn a[aria-current="page"]{background:var(--navy);color:var(--text-on-navy);border-color:var(--navy);font-weight:700}
+.gh{background:var(--surface-mint);border-inline-start:6px solid var(--mint);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);margin-block-end:var(--space-4)}
+.gh ul{list-style:none;margin:var(--space-2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6)}
+.gh a{color:var(--text);text-underline-offset:3px;font-weight:600}
+.gh .gd{color:var(--text-muted);font-size:var(--fs-sm)}
+h1.ph{font-size:var(--fs-2xl);margin-block-end:var(--space-2)}
+.stops{margin:0 0 var(--space-4);padding-inline-start:var(--space-6);max-width:72ch}
+.stops li{margin-block-end:var(--space-2)}
+.tbl{overflow-x:auto;max-width:100%}
+.tbl table{border-collapse:collapse;width:100%;min-width:20rem;font-size:var(--fs-sm)}
+.tbl th,.tbl td{border:1px solid var(--border);padding:var(--space-2) var(--space-3);text-align:start;vertical-align:top}
+.tbl thead th{background:var(--navy);color:var(--text-on-navy)}
+.tbl tbody th{background:var(--surface-raised);white-space:nowrap}
+@media (min-width:720px){.bot{padding-block:var(--space-2)}.bot{position:sticky;inset-block-start:0;z-index:30}}
+@media print{.js .page{display:block!important}.tiles,.pagetop{display:none}.page{break-before:page}#p-hub{break-before:auto}}
+
 /* hero */
 .hero{background:var(--hero-bg);color:var(--hero-text);padding-block:var(--space-12) var(--space-8);border-block-end:6px solid var(--pink)}
 .hero .eyebrow{color:var(--hero-accent);font-weight:700;font-size:var(--fs-sm);margin-block-end:var(--space-2)}
@@ -343,22 +381,47 @@ footer p{max-width:68ch}
 </div></div>
 
 
-<header class="hero">
-  <div class="wrap">
+<main id="main">
+<div class="page" id="p-hub" data-route="hub" data-title="מה צריך להגיש?">
+<header class="hero"><div class="wrap">
     <div class="eyebrow">The Trip Quest · מדריך חזותי לפורמט הפלט</div>
     <h1>מה צריך להגיש?</h1>
-    <p>מגישים <b>ריפו ציבורי אחד ב-GitHub</b>, ובו את כל מה שבניתם. מתחת יש דיאגרמה של התיקיות והקבצים שצריכים להיות בו, ואחריה הסבר על כל תיקייה. הקבצים החשובים ביותר הם שני אלה, שמופיעים בתיקייה <span class="k big" dir="ltr" style="background:var(--surface);color:var(--text)">your_solution/outputs/</span>, לכל תרחיש:</p>
-    <div class="files">
+    <p>מדריך קצר למה שהצוות שלכם מגיש ולפורמט הקבצים שהוא מחזיר. בחרו נושא.</p>
+</div></header>
+<div class="wrap"><nav aria-label="נושאי המדריך"><ul class="tiles">
+<li><a class="tile" href="#/submit"><span class="tn" aria-hidden="true">1</span><h2>מה מגישים</h2><p>ריפו ציבורי אחד: התיקיות, הקבצים ומה נבדק</p><span class="go">פתיחה <span class="ico" aria-hidden="true">&#x2190;</span></span></a></li>
+<li><a class="tile" href="#/plan"><span class="tn" aria-hidden="true">2</span><h2>התוכנית</h2><p>מבנה קובץ ה-trip_plan: הבלוקים והשדות</p><span class="go">פתיחה <span class="ico" aria-hidden="true">&#x2190;</span></span></a></li>
+<li><a class="tile" href="#/budget"><span class="tn" aria-hidden="true">3</span><h2>ניהול התקציב</h2><p>מה נספר בעלות ואיך הסכום נבדק</p><span class="go">פתיחה <span class="ico" aria-hidden="true">&#x2190;</span></span></a></li>
+<li><a class="tile" href="#/human"><span class="tn" aria-hidden="true">4</span><h2>מתי לערב human in the loop</h2><p>מתי עוצרים ופונים לאדם במקום לנחש</p><span class="go">פתיחה <span class="ico" aria-hidden="true">&#x2190;</span></span></a></li>
+<li><a class="tile" href="#/example"><span class="tn" aria-hidden="true">5</span><h2>צפה בדוגמה</h2><p>תוכנית ויומן ריצה אמיתיים, בשפה אנושית</p><span class="go">פתיחה <span class="ico" aria-hidden="true">&#x2190;</span></span></a></li>
+<li><a class="tile" href="#/files"><span class="tn" aria-hidden="true">6</span><h2>מדריך הקבצים</h2><p>מה כל קובץ בתיקייה ואם צריך לפתוח אותו</p><span class="go">פתיחה <span class="ico" aria-hidden="true">&#x2190;</span></span></a></li>
+</ul></nav></div>
+</div>
+
+<div class="page" id="p-submit" data-route="submit" data-title="מה מגישים">
+<div class="wrap pagehead"><div class="pagetop" data-top></div><aside class="gh" aria-label="קישורים ל-GitHub"><b>הקבצים הרלוונטיים ב-GitHub:</b><ul><li><a href="https://github.com/liraz-place-il/Quests/tree/main/AcademyQuest2_Agents/your_solution" target="_blank" rel="noopener"><span class="k" dir="ltr">your_solution/</span> <span class="sr">(נפתח בטאב חדש)</span></a></li><li><a href="https://github.com/liraz-place-il/Quests/blob/main/AcademyQuest2_Agents/README.md" target="_blank" rel="noopener"><span class="k" dir="ltr">README.md</span> <span class="sr">(נפתח בטאב חדש)</span></a><span class="gd"> README של התבנית</span></li></ul></aside><h1 class="ph" tabindex="-1">מה מגישים</h1></div>
+<section id="howto" aria-labelledby="h-howto"><div class="wrap">
+  <h2 id="h-howto">איך מגישים?</h2>
+  <p class="lead">כדי להגיש את המשימה, ממלאים את טופס ההגשה (נפתח בטאב נפרד) ומצרפים קישור אחד לריפו GitHub. הריפו חייב להיות ציבורי (Public), ולכן בלי פרטים אישיים ובלי מפתחות בקבצים. מתחילים משכפול (clone) של ריפו התבנית שנספק, ומעלים עם git (commit ו-push). ב-README של התבנית יש מדריך קצר. בריפו:</p>
+  <ol class="stops num-list">
+    <li><b>README:</b> מה בניתם, באיזה כלי, איך מריצים (3 עד 5 שורות).</li>
+    <li><b>שלב 1:</b> הפרומפט של הסוכן היחיד ויומן הכשלים.</li>
+    <li><b>שלב 2:</b> דיאגרמת הצוות וטבלת התפקידים עם הנימוקים.</li>
+    <li><b>שלב 3:</b> הגדרת כל סוכן ובדיקה בודדת (קלט ופלט) לכל אחד.</li>
+    <li><b>שלב 4:</b> הגדרת סוכן הנסיעות, תרשים זרימה וכללי עצירה, פסילה ופנייה לאדם.</li>
+    <li><b>תוצרי ריצה:</b> לכל אחד מארבעת התרחישים, קובץ trip_plan ויומן ריצה בפורמט הנדרש.</li>
+    <li><b>כל תיקיית הפרויקט שכתבתם</b> בתיקיית <span class="k" dir="ltr">your_solution/yourProjectCode</span>, עם README שמסביר איך מריצים וקובץ <span class="k" dir="ltr">env.example</span> בלי ערכים. לא מעלים: <span class="k" dir="ltr">.env</span> אמיתי, <span class="k" dir="ltr">node_modules</span> ו-<span class="k" dir="ltr">venv</span>.</li>
+  </ol>
+</div></section>
+<section id="outfiles" aria-label="שני קבצי הפלט"><div class="wrap">
+  <div class="files">
       <div class="file"><b>התוכנית: 4 קבצים ל-4 תרחישים</b><span class="name">outputs/trip_plan_&lt;תרחיש&gt;.json</span><p>מה הוחלט: יעד, טיסות, מלונות, פעילויות, תקציב. לדוגמה, לתרחיש 2: trip_plan_s2.json</p></div>
       <div class="file t"><b>יומן הריצה: 4 קבצים ל-4 תרחישים</b><span class="name">outputs/trace_&lt;תרחיש&gt;.json</span><p>איך הסוכנים הגיעו להחלטה: מי הציע, מי התנגד, מי תיקן.</p></div>
-    </div>
   </div>
-</header>
-
-<main id="main">
+</div></section>
 <section id="submit" aria-labelledby="h-submit"><div class="wrap">
   <h2 id="h-submit">כך צריך להיראות ה-git שאתם מצרפים</h2>
-  <p class="lead">כל שורה היא קובץ או תיקייה. מה שמסומן בתג "נבדק אוטומטית" נבדק בבודק העצמי, והשאר נבדק בקריאה. לחיצה על קובץ מובילה להסבר עליו בסעיף 6.</p>
+  <p class="lead">כל שורה היא קובץ או תיקייה. מה שמסומן בתג "נבדק אוטומטית" נבדק בבודק העצמי, והשאר נבדק בקריאה. לחיצה על קובץ מובילה להסבר עליו במדריך הקבצים.</p>
   <div class="dg" id="dg-root"></div>
   <p class="hint">בתיקיות של השלבים יש קובצי תבנית לכל קובץ: ממלאים אותם.</p>
   <h3 class="fold-h">מה כל תיקייה עושה</h3>
@@ -374,18 +437,18 @@ footer p{max-width:68ch}
     <li><span class="k" dir="ltr">your_solution/yourProjectCode/</span> - הקוד וההגדרות שכתבתם, כך שאפשר להריץ אותם. כוללת <span class="k" dir="ltr">README.md</span> (איך מריצים) ו-<span class="k" dir="ltr">.env.example</span> (שמות המפתחות בלי הערכים). בלי <span class="k" dir="ltr">.env</span> אמיתי.</li>
   </ol>
 </div></section>
-<div class="wrap"><nav class="toc" aria-label="תוכן העניינים">
-  <a href="#submit">מה מגישים</a><a href="#map">מפת התוכנית</a><a href="#live">דוגמה חיה</a><a href="#budget">תקציב</a><a href="#infeasible">כשאי אפשר</a><a href="#trace">יומן הריצה</a><a href="#grounding">מזהים</a><a href="#files">מה כל קובץ</a>
-</nav></div>
+</div>
 
+<div class="page" id="p-plan" data-route="plan" data-title="התוכנית">
+<div class="wrap pagehead"><div class="pagetop" data-top></div><aside class="gh" aria-label="קישורים ל-GitHub"><b>הקבצים הרלוונטיים ב-GitHub:</b><ul><li><a href="https://github.com/liraz-place-il/Quests/tree/main/AcademyQuest2_Agents/instructions_and_data/output-format" target="_blank" rel="noopener"><span class="k" dir="ltr">instructions_and_data/output-format/</span> <span class="sr">(נפתח בטאב חדש)</span></a></li><li><a href="https://github.com/liraz-place-il/Quests/blob/main/AcademyQuest2_Agents/instructions_and_data/output-format/trip_plan.schema.json" target="_blank" rel="noopener"><span class="k" dir="ltr">trip_plan.schema.json</span> <span class="sr">(נפתח בטאב חדש)</span></a><span class="gd"> הסכמה</span></li></ul></aside><h1 class="ph" tabindex="-1">התוכנית</h1></div>
 <section id="map" aria-labelledby="h-map"><div class="wrap">
-  <h2 id="h-map"><span class="num" aria-hidden="true">1</span>מפת התוכנית (trip_plan)</h2>
+  <h2 id="h-map">מפת התוכנית (trip_plan)</h2>
   <p class="lead">כל קובץ תוכנית בנוי מבלוקים. לכל בלוק: מה הוא אומר, שמות השדות כפי שהם כתובים בקובץ (בתגיות הקטנות), והאם חייבים אותו. <b>חובה</b> מסומן בכוכב, <b>אופציונלי</b> בעיגול ריק.</p>
   <div class="grid">
     <article class="card"><div class="card-head"><h3>סטטוס</h3><span class="mark req">חובה</span></div>
       <p>האם יש תוכנית שעומדת בכל האילוצים. כל קובץ מתחיל בשני השדות האלה.</p>
       <ul class="fields"><li class="k">scenario_id</li><li class="k">status</li></ul>
-      <ul class="tree" style="margin-block-start:var(--space-3)"><li><span class="k">status</span>feasible = יש תוכנית, או infeasible = אי אפשר (ראו סעיף 4)</li></ul></article>
+      <ul class="tree" style="margin-block-start:var(--space-3)"><li><span class="k">status</span>feasible = יש תוכנית, או infeasible = אי אפשר (ראו העמוד &quot;מתי לערב human in the loop&quot;)</li></ul></article>
     <article class="card"><div class="card-head"><h3>יעד ומטיילים</h3><span class="mark req">יעד: חובה</span></div>
       <p>לאן נוסעים: ETH אילת, ATH אתונה או LON לונדון. רשימת המטיילים לא חובה, וברירת המחדל היא כולם.</p>
       <ul class="fields"><li class="k">destination</li><li class="k">traveler_ids</li></ul>
@@ -416,26 +479,53 @@ footer p{max-width:68ch}
       <p>איפה לא כל הרצונות התממשו, מה הוחלט ולמה. מומלץ מאוד לכתוב, וזה מראה שהצוות הבין את המתח.</p>
       <ul class="tree"><li><span class="k">tradeoffs</span><ul><li><span class="k">issue</span><span class="k">decision</span><span class="k">reason</span> <span class="mark req">חובה</span></li><li><span class="k">traveler_id</span> <span class="mark opt">אופציונלי</span></li></ul></li></ul></article>
   </div>
-  <p class="hint">הערה: בסעיף 4 מופיעים שלושה בלוקים נוספים שנדרשים רק כשהסטטוס הוא infeasible: <span class="k">violated_constraints</span> <span class="k">question_for_human</span> <span class="k">alternatives</span>.</p>
+  <p class="hint">הערה: בעמוד &quot;מתי לערב human in the loop&quot; מופיעים שלושה בלוקים נוספים שנדרשים רק כשהסטטוס הוא infeasible: <span class="k">violated_constraints</span> <span class="k">question_for_human</span> <span class="k">alternatives</span>.</p>
+</div></section><section id="grounding" aria-labelledby="h-grounding"><div class="wrap">
+  <h2 id="h-grounding">כל מזהה חייב להופיע בחבילת הנתונים</h2>
+  <p class="lead">לכל טיסה, מלון ופעילות בחבילה יש קוד ייחודי, למשל <span class="k" dir="ltr">T-ETH-B1</span> (תחבורה), <span class="k" dir="ltr">H-ETH-1</span> (מלון) ו-<span class="k" dir="ltr">A-ETH-06</span> (פעילות). בתוכנית מציינים כל פריט לפי הקוד שלו, והצוות רשאי להשתמש רק בקודים שקיימים בקבצי הנתונים.</p>
+  <p><b>למה?</b> מודלי שפה נוטים להמציא פרטים שנשמעים אמינים: מלון שלא קיים, פעילות שלא בחבילה, מחיר שהוא ניחוש. זה נקרא הזיה (hallucination). כשכל פריט חייב להיות מזהה אמיתי, אפשר לבדוק אוטומטית שהכול אמיתי.</p>
+  <p><b>איך נבדק?</b> הבודק העצמי מחפש כל קוד בתוכנית בתוך הקבצים. קוד שלא נמצא, למשל <span class="k" dir="ltr">A-ATH-77</span>, נחשב שגיאה, גם אם התוכנית נשמעת הגיונית.</p>
+  <p><b>מה עושים עם זה?</b> נותנים לכל סוכן שבוחר פריטים את קבצי הנתונים, ומגדירים לו בסעיף "מה אסור לו (גבולות - Guardrails)": לא ממציא פעילויות, מלונות או מחירים שלא בחבילה.</p>
 </div></section>
+</div>
 
-<section id="live" aria-labelledby="h-live"><div class="wrap">
-  <h2 id="h-live"><span class="num" aria-hidden="true">2</span>דוגמה חיה: תרחיש דוגמה (s0), אילת</h2>
-  <p class="hint demo"><b>שימו לב:</b> s0 הוא תרחיש הדגמה בלבד. הוא <b>לא</b> אחד מארבעת התרחישים המוערכים, ואין להגיש עבורו קבצים.</p>
-  <p class="lead">זו התוכנית האמיתית מהקובץ <span class="k">example_trip_plan.json</span>, מתורגמת לשפה אנושית. כל מזהה (כמו <span class="k">T-ETH-B1</span>) הוחלף בשם מחבילת הנתונים. מתחת לכל בלוק אפשר לפתוח את ה-JSON המקורי.</p>
-  <noscript><p class="hint">הדוגמה החיה נבנית בעזרת JavaScript. הפעילו אותו בדפדפן כדי לראות אותה.</p></noscript>
-  <div id="live-root"></div>
-</div></section>
-
+<div class="page" id="p-budget" data-route="budget" data-title="ניהול התקציב">
+<div class="wrap pagehead"><div class="pagetop" data-top></div><aside class="gh" aria-label="קישורים ל-GitHub"><b>הקבצים הרלוונטיים ב-GitHub:</b><ul><li><a href="https://github.com/liraz-place-il/Quests/tree/main/AcademyQuest2_Agents/instructions_and_data/data" target="_blank" rel="noopener"><span class="k" dir="ltr">instructions_and_data/data/</span> <span class="sr">(נפתח בטאב חדש)</span></a><span class="gd"> חבילת הנתונים</span></li><li><a href="https://github.com/liraz-place-il/Quests/blob/main/AcademyQuest2_Agents/instructions_and_data/data/rules.json" target="_blank" rel="noopener"><span class="k" dir="ltr">rules.json</span> <span class="sr">(נפתח בטאב חדש)</span></a><span class="gd"> הכללים</span></li></ul></aside><h1 class="ph" tabindex="-1">ניהול התקציב</h1></div>
 <section id="budget" aria-labelledby="h-budget"><div class="wrap">
-  <h2 id="h-budget"><span class="num" aria-hidden="true">3</span>התקציב: כמה הוצאנו מתוך מה שהוקצה</h2>
+  <h2 id="h-budget">התקציב: כמה הוצאנו מתוך מה שהוקצה</h2>
   <p class="lead"><span class="k">budget.total</span> הוא מה שהתוכנית עולה. בדיקה אוטומטית משווה אותו לחישוב שלה מול החבילה, וגם מול תקציב התרחיש (<span class="k">group_budget_ils</span>).</p>
   <div id="budget-root"></div>
+  <h3 style="margin-block:var(--space-8) var(--space-3)">מה נספר בעלות</h3>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">קטגוריה</th><th scope="col">איך נספרת</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">תחבורה <span class="k">transport</span></th><td>מחיר הכרטיס לאדם (<span class="k">price_pp</span>) לכל מי שנוסע בו.</td></tr>
+      <tr><th scope="row">לינה <span class="k">lodging</span></th><td>מחיר החדר ללילה כפול מספר הלילות. המחיר הוא לחדר, לא לאדם.</td></tr>
+      <tr><th scope="row">פעילויות <span class="k">activities</span></th><td>מחיר לכל משתתף. ארוחות נספרות רק אם הן פעילות מסוג food, וארוחת בוקר כלולה במחיר המלון.</td></tr>
+      <tr><th scope="row">מסמכים <span class="k">documents</span></th><td>אגרה לכל מטייל, אם היעד דורש מסמך כניסה.</td></tr>
+      <tr><th scope="row">תחבורה מקומית <span class="k">local_transport</span></th><td>עלות לאדם ליום ביעד, כפול ימי הטיול. באילת היא 0, ובחו"ל היא מופיעה ב-<span class="k">rules.json</span>.</td></tr>
+    </tbody></table></div>
+  <h3 style="margin-block:var(--space-8) var(--space-3)">מה הבודק בודק</h3>
+  <ol class="stops">
+    <li><b><span class="k">budget.total</span> חייב להתאים לחישוב לפי חבילת הנתונים.</b> הבודק מחשב לבד לפי המזהים בתוכנית ומשווה. סכום שונה נחשב שגיאה, גם אם הוא נשמע הגיוני.</li>
+    <li><b>הסכום הכולל לא עולה על תקציב הקבוצה</b> (<span class="k">group_budget_ils</span> בתרחיש).</li>
+    <li><b>תקרה אישית.</b> מטייל עם <span class="k">personal_budget_ils</span> (למשל רן, עם תקרה של 5,000 ₪ בתרחיש ההדגמה) לא יכול לעלות יותר ממנה. לצורך זה מחיר חדר מתחלק בין השוהים בו, ושאר העלויות נספרות לכל מטייל לפי מה שהוא משתתף בו.</li>
+    <li><b><span class="k">by_category</span> אופציונלי.</b> כדאי למלא אותו, אבל הבודק לא נכשל בלעדיו.</li>
+    <li><b>חריגה מותרת רק בחלופה.</b> אם אי אפשר לעמוד בתקציב, מחזירים <span class="k">infeasible</span> עם חלופה שמשחררת <span class="k">budget</span> (ראו <a href="#/human">מתי לערב human in the loop</a>).</li>
+  </ol>
 </div></section>
+</div>
 
+<div class="page" id="p-human" data-route="human" data-title="מתי לערב human in the loop">
+<div class="wrap pagehead"><div class="pagetop" data-top></div><aside class="gh" aria-label="קישורים ל-GitHub"><b>הקבצים הרלוונטיים ב-GitHub:</b><ul><li><a href="https://github.com/liraz-place-il/Quests/tree/main/AcademyQuest2_Agents/instructions_and_data/output-format" target="_blank" rel="noopener"><span class="k" dir="ltr">instructions_and_data/output-format/</span> <span class="sr">(נפתח בטאב חדש)</span></a></li><li><a href="https://github.com/liraz-place-il/Quests/tree/main/AcademyQuest2_Agents/instructions_and_data/selfValidationTool" target="_blank" rel="noopener"><span class="k" dir="ltr">instructions_and_data/selfValidationTool/</span> <span class="sr">(נפתח בטאב חדש)</span></a><span class="gd"> הבודק העצמי</span></li></ul></aside><h1 class="ph" tabindex="-1">מתי לערב human in the loop</h1></div>
 <section id="infeasible" aria-labelledby="h-inf"><div class="wrap">
-  <h2 id="h-inf"><span class="num" aria-hidden="true">4</span>כשאי אפשר: status = infeasible</h2>
-  <p class="lead">יש תרחישים שבהם אי אפשר לעמוד בכל האילוצים. אז לא ממציאים תוכנית שמפרה כללים. מחזירים את זרימת הדוחות הזאת. <b>הדוגמה כאן בדויה לגמרי</b> ואינה לקוחה מתרחיש אמיתי.</p>
+  <h2 id="h-inf">מתי עוצרים ופונים לאדם</h2>
+  <p class="lead"><b>human in the loop</b> (אדם בתוך הלולאה) פירושו שהצוות לא מנחש כשהוא תקוע: הוא עוצר ופונה לנועה, האדם שמחליט. יש שני מצבים שבהם חייבים לעצור:</p>
+  <ul class="stops">
+    <li><b>אי אפשר לעמוד בכל האילוצים.</b> מחזירים <span class="k">status: "infeasible"</span>, ומציעים חלופות לבחירה. זה מה שהעמוד הזה מראה.</li>
+    <li><b>עד 3 סבבי תיקון בלי הסכמה.</b> אם אחרי שלושה סבבים הסוכנים עדיין חלוקים, מסלימים (<span class="k">escalate</span>) ולא ממשיכים להתווכח. ראו את <a href="#/example">יומן הריצה</a>.</li>
+  </ul>
+  <p class="lead">הדוגמה למטה <b>בדויה לגמרי</b> ואינה לקוחה מתרחיש אמיתי. כך נראית הפנייה לאדם, שלב אחר שלב:</p>
   <ol class="flow">
     <li class="step bad"><h3><span class="k big">status</span> = <span class="k big">"infeasible"</span><span class="mark req">חובה</span></h3><p>הצוות מצהיר שאין פתרון שעומד בכל האילוצים.</p></li>
     <li class="step"><h3><span class="k big">violated_constraints</span><span class="mark req">חובה</span></h3><p>רשימה בעברית של האילוצים שלא מתקיימים, בניסוח שאדם יבין.</p>
@@ -469,17 +559,32 @@ footer p{max-width:68ch}
     </li>
   </ol>
   <h3 style="margin-block:var(--space-8) var(--space-3)">ארבעת הערכים המותרים ב-<span class="k big">relaxes</span></h3>
-  <ul class="relax">
-    <li><span class="k">budget</span><br>חריגה מהתקציב</li>
-    <li><span class="k">passport</span><br>התעלמות מכלל הדרכון</li>
-    <li><span class="k">abroad_only</span><br>יעד בארץ במקום בחו"ל</li>
-    <li><span class="k">everyone_travels</span><br>לא כולם נוסעים</li>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">ערך</th><th scope="col">מה משחררים</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="k">budget</span></th><td>חורגים מהתקציב הכולל או מתקרת תקציב אישית</td></tr>
+      <tr><th scope="row"><span class="k">passport</span></th><td>מוותרים על דרישת תוקף הדרכון</td></tr>
+      <tr><th scope="row"><span class="k">abroad_only</span></th><td>מוותרים על הדרישה ליעד בחו"ל</td></tr>
+      <tr><th scope="row"><span class="k">everyone_travels</span></th><td>לא כל הנוסעים יוצאים (ב-<span class="k">traveler_ids</span> רק מי שנוסע)</td></tr>
+    </tbody></table></div>
+  <ul class="stops" style="margin-block-start:var(--space-4)">
+    <li>חייב להיות ערך אחד לפחות, ורק מתוך הארבעה האלה. כל ערך אחר ייפסל.</li>
+    <li>אפשר לשלב כמה ערכים, למשל <span class="k">["budget", "passport"]</span>.</li>
+    <li>הבודק בודק כל חלופה כתוכנית מלאה, כשמותר לה לשבור <b>רק</b> את האילוץ או האילוצים שציינתם. כל שאר הכללים (שעות פתיחה, מדרגות, מזהים, חישוב העלות) ממשיכים לחול.</li>
   </ul>
-  <p class="hint">כל ערך אחר ב-<span class="k">relaxes</span> ייפסל. ובחלופה שבה לא כולם נוסעים, <span class="k">traveler_ids</span> כולל רק את מי שנוסע.</p>
 </div></section>
+</div>
 
-<section id="trace" aria-labelledby="h-trace"><div class="wrap">
-  <h2 id="h-trace"><span class="num" aria-hidden="true">5</span>יומן הריצה (trace)</h2>
+<div class="page" id="p-example" data-route="example" data-title="צפה בדוגמה">
+<div class="wrap pagehead"><div class="pagetop" data-top></div><aside class="gh" aria-label="קישורים ל-GitHub"><b>הקבצים הרלוונטיים ב-GitHub:</b><ul><li><a href="https://github.com/liraz-place-il/Quests/tree/main/AcademyQuest2_Agents/instructions_and_data/output-format" target="_blank" rel="noopener"><span class="k" dir="ltr">instructions_and_data/output-format/</span> <span class="sr">(נפתח בטאב חדש)</span></a></li><li><a href="https://github.com/liraz-place-il/Quests/blob/main/AcademyQuest2_Agents/instructions_and_data/output-format/example_trip_plan.json" target="_blank" rel="noopener"><span class="k" dir="ltr">example_trip_plan.json</span> <span class="sr">(נפתח בטאב חדש)</span></a></li><li><a href="https://github.com/liraz-place-il/Quests/blob/main/AcademyQuest2_Agents/instructions_and_data/output-format/example_trace.json" target="_blank" rel="noopener"><span class="k" dir="ltr">example_trace.json</span> <span class="sr">(נפתח בטאב חדש)</span></a></li><li><a href="https://github.com/liraz-place-il/Quests/blob/main/AcademyQuest2_Agents/instructions_and_data/output-format/example_scenario.json" target="_blank" rel="noopener"><span class="k" dir="ltr">example_scenario.json</span> <span class="sr">(נפתח בטאב חדש)</span></a></li></ul></aside><h1 class="ph" tabindex="-1">צפה בדוגמה</h1></div>
+<section id="live" aria-labelledby="h-live"><div class="wrap">
+  <h2 id="h-live">דוגמה חיה: תרחיש דוגמה (s0), אילת</h2>
+  <p class="hint demo"><b>שימו לב:</b> s0 הוא תרחיש הדגמה בלבד. הוא <b>לא</b> אחד מארבעת התרחישים המוערכים, ואין להגיש עבורו קבצים.</p>
+  <p class="lead">זו התוכנית האמיתית מהקובץ <span class="k">example_trip_plan.json</span>, מתורגמת לשפה אנושית. כל מזהה (כמו <span class="k">T-ETH-B1</span>) הוחלף בשם מחבילת הנתונים. מתחת לכל בלוק אפשר לפתוח את ה-JSON המקורי.</p>
+  <noscript><p class="hint">הדוגמה החיה נבנית בעזרת JavaScript. הפעילו אותו בדפדפן כדי לראות אותה.</p></noscript>
+  <div id="live-root"></div>
+</div></section><section id="trace" aria-labelledby="h-trace"><div class="wrap">
+  <h2 id="h-trace">יומן הריצה (trace)</h2>
   <p class="lead">רשימת אירועים לפי הסדר. בכל אירוע: מספר צעד, איזה סוכן, איזו פעולה, סיכום קצר ובאיזה סבב תיקון. זה היומן האמיתי מהקובץ <span class="k">example_trace.json</span>.</p>
   <ul class="keys" aria-label="סוגי פעולה">
     <li><span class="act propose"><span aria-hidden="true">+</span>propose הצעה</span></li>
@@ -493,19 +598,17 @@ footer p{max-width:68ch}
   <p class="max3">מגבלה: עד 3 סבבי תיקון. ואם עדיין אין הסכמה, מסלימים (escalate) במקום להמשיך להתווכח.</p>
   <details><summary>הצגת ה-JSON של היומן <span class="k">example_trace.json</span></summary><pre class="code" id="trace-code" dir="ltr"></pre></details>
 </div></section>
+</div>
 
-<section id="grounding" aria-labelledby="h-grounding"><div class="wrap">
-  <h2 id="h-grounding"><span class="num" aria-hidden="true">!</span>כל מזהה חייב להופיע בחבילת הנתונים</h2>
-  <p class="lead">לכל טיסה, מלון ופעילות בחבילה יש קוד ייחודי, למשל <span class="k" dir="ltr">T-ETH-B1</span> (תחבורה), <span class="k" dir="ltr">H-ETH-1</span> (מלון) ו-<span class="k" dir="ltr">A-ETH-06</span> (פעילות). בתוכנית מציינים כל פריט לפי הקוד שלו, והצוות רשאי להשתמש רק בקודים שקיימים בקבצי הנתונים.</p>
-  <p><b>למה?</b> מודלי שפה נוטים להמציא פרטים שנשמעים אמינים: מלון שלא קיים, פעילות שלא בחבילה, מחיר שהוא ניחוש. זה נקרא הזיה (hallucination). כשכל פריט חייב להיות מזהה אמיתי, אפשר לבדוק אוטומטית שהכול אמיתי.</p>
-  <p><b>איך נבדק?</b> הבודק העצמי מחפש כל קוד בתוכנית בתוך הקבצים. קוד שלא נמצא, למשל <span class="k" dir="ltr">A-ATH-77</span>, נחשב שגיאה, גם אם התוכנית נשמעת הגיונית.</p>
-  <p><b>מה עושים עם זה?</b> נותנים לכל סוכן שבוחר פריטים את קבצי הנתונים, ומגדירים לו בסעיף "מה אסור לו (גבולות - Guardrails)": לא ממציא פעילויות, מלונות או מחירים שלא בחבילה.</p>
-</div></section>
+<div class="page" id="p-files" data-route="files" data-title="מדריך הקבצים">
+<div class="wrap pagehead"><div class="pagetop" data-top></div><aside class="gh" aria-label="קישורים ל-GitHub"><b>הקבצים הרלוונטיים ב-GitHub:</b><ul><li><a href="https://github.com/liraz-place-il/Quests/tree/main/AcademyQuest2_Agents" target="_blank" rel="noopener"><span class="k" dir="ltr">AcademyQuest2_Agents/</span> <span class="sr">(נפתח בטאב חדש)</span></a><span class="gd"> שורש הריפו</span></li></ul></aside><h1 class="ph" tabindex="-1">מדריך הקבצים</h1></div>
 <section id="files" aria-labelledby="h-files"><div class="wrap">
-  <h2 id="h-files"><span class="num" aria-hidden="true">6</span>מה כל קובץ בתיקייה הזאת</h2>
+  <h2 id="h-files">מה כל קובץ בתיקייה הזאת</h2>
   <p class="lead">הקבצים שבתיקייה <span class="k">output-format/</span>, קובצי התבנית שבתיקיות השלבים, והקבצים שאתם יוצרים. אפשר גם לחפש קובץ בעזרת הקפטן בראש הדף.</p>
   <div class="fcards" id="fcards"></div>
 </div></section>
+</div>
+
 </main>
 
 <footer><div class="wrap">
@@ -605,7 +708,7 @@ const P = D.plan;
     h("ul",{class:"legend"},
       cats.map(([k,n,c]) => h("li",null, h("span",{class:"sw "+c}), n+": ", money(b.by_category[k]))),
       h("li",null,h("span",{class:"sw free"}),"נשאר פנוי: ", money(left), " (", Math.round(left/D.budget*100) + "%)")),
-    h("p",{class:"hint"},"האחוזים בסרגל מחושבים מתוך תקציב התרחיש. חריגה מהתקציב מותרת רק בחלופה שמשחררת אותו (relaxes: budget), ראו סעיף 4."),
+    h("p",{class:"hint"},"האחוזים בסרגל מחושבים מתוך תקציב התרחיש. חריגה מהתקציב מותרת רק בחלופה שמשחררת אותו (relaxes: budget), ראו העמוד «מתי לערב human in the loop»."),
     snip(b,"budget"));
 })();
 
@@ -653,12 +756,16 @@ const FILES=[
 ];
 const FILE_BY=Object.fromEntries(FILES.map(f=>[f[0],f]));
 function html(t){const d=document.createElement("span");d.innerHTML=t;return d}
-function goCard(id){
+function flash(id){
   const el=document.getElementById(id), rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   setTimeout(()=>el.classList.remove("flash"),2500);
   el.focus({preventScroll:true});
+}
+function goCard(id){
+  const r=routeOf(document.getElementById(id));
+  if(r!==curRoute){pendingCard=id;location.hash="#/"+r}else flash(id);
 }
 (function(){
   document.getElementById("fcards").append(...FILES.map(f=>h("article",{class:"card",id:f[0],tabindex:"-1"},
@@ -745,6 +852,45 @@ function goCard(id){
     else if(e.key==="Escape"){open(false)}
   });
 })();
+
+
+/* hub + subpages router */
+const ROUTES=[["submit","מה מגישים"],["plan","התוכנית"],["budget","ניהול התקציב"],["human","מתי לערב human in the loop"],["example","צפה בדוגמה"],["files","מדריך הקבצים"]];
+const BASE_TITLE="The Trip Quest";
+var curRoute=null, pendingCard=null;
+function routeOf(el){const p=el.closest(".page");return p?p.dataset.route:"hub"}
+(function(){
+  document.querySelectorAll(".pagetop").forEach(top=>{
+    const r=routeOf(top);
+    const back=h("a",{class:"back",href:"#/"},h("span",{class:"ico","aria-hidden":"true"},"\u2190")," חזרה לכל הנושאים");
+    const ul=h("ul",{class:"sn"},ROUTES.map(([k,t])=>h("li",null,h("a",Object.assign({href:"#/"+k},k===r?{"aria-current":"page"}:{}),t))));
+    top.append(back,h("nav",{"aria-label":"נושאי המדריך"},ul));
+  });
+})();
+function show(r){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.dataset.route===r));
+  const pg=document.getElementById("p-"+r);
+  document.title=(r==="hub"?pg.dataset.title:pg.dataset.title+" | "+BASE_TITLE);
+  curRoute=r;
+}
+function onHash(){
+  const hs=decodeURIComponent(location.hash||"");
+  let r="hub", anchor=null;
+  const m=hs.match(/^#\/([a-z]+)\/?$/);
+  if(m&&ROUTES.some(x=>x[0]===m[1])) r=m[1];
+  else if(hs.length>1&&hs.slice(0,2)!=="#/"){const el=document.getElementById(hs.slice(1)); if(el){const pr=el.closest(".page");r=pr?pr.dataset.route:(curRoute||"hub");anchor=el}}
+  const first=curRoute===null, changed=r!==curRoute;
+  show(r);
+  if(pendingCard){const id=pendingCard;pendingCard=null;flash(id)}
+  else if(anchor){anchor.scrollIntoView()}
+  else if(changed&&!first){
+    scrollTo(0,0);
+    const f=document.querySelector("#p-"+r+" h1");
+    if(f){if(!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true})}
+  }
+}
+addEventListener("hashchange",onHash);
+onHash();
 
 /* print: open all details */
 let was = [];
