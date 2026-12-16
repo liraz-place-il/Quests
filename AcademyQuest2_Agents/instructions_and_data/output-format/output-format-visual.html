@@ -166,6 +166,10 @@ h3{font-size:var(--fs-lg)}
 .mark.opt{background:var(--opt-bg);color:var(--opt-text);border:1px dashed var(--border)}
 .mark.opt::before{content:"\25CB\00a0"}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.fold-h{margin-block:var(--space-6) var(--space-3)}
+.folds{margin:0;padding-inline-start:var(--space-6);display:grid;gap:var(--space-3);line-height:1.7}
+.folds li::marker{font-weight:700;color:var(--pink)}
+.folds .k{unicode-bidi:isolate}
 .tree,.tree ul{list-style:none;margin:0;padding:0}
 .tree ul{margin-block-start:var(--space-2);padding-inline-start:var(--space-4);border-inline-start:2px solid var(--pink)}
 .tree li{margin-block:var(--space-2);font-size:var(--fs-sm);color:var(--text-muted)}
@@ -333,7 +337,7 @@ footer p{max-width:68ch}
   <div class="wrap">
     <div class="eyebrow">The Trip Quest · מדריך חזותי לפורמט הפלט</div>
     <h1>מה צריך להגיש?</h1>
-    <p>מגישים <b>ריפו ציבורי אחד ב-GitHub</b>. התיקייה <span class="k big" style="background:var(--surface);color:var(--text)">your_solution/</span> שבו צריכה להיראות כמו התרשים שמתחת. בתוך <span class="k big" style="background:var(--surface);color:var(--text)">outputs/</span> יש שני קבצים לכל תרחיש, והדף הזה מסביר איך הם נראים, בלי לקרוא JSON.</p>
+    <p>מגישים <b>ריפו ציבורי אחד ב-GitHub</b>, ובו את כל מה שבניתם. מתחת יש דיאגרמה של התיקיות והקבצים שצריכים להיות בו, ואחריה הסבר על כל תיקייה. הקבצים החשובים ביותר הם שני אלה, שמופיעים בתיקייה <span class="k big" dir="ltr" style="background:var(--surface);color:var(--text)">your_solution/outputs/</span>, לכל תרחיש:</p>
     <div class="files">
       <div class="file"><b>התוכנית, לכל תרחיש</b><span class="name">outputs/trip_plan_&lt;תרחיש&gt;.json</span><p>מה הוחלט: יעד, טיסות, מלונות, פעילויות, תקציב. לדוגמה, לתרחיש 2: trip_plan_s2.json</p></div>
       <div class="file t"><b>יומן הריצה, לכל תרחיש</b><span class="name">outputs/trace_&lt;תרחיש&gt;.json</span><p>איך הסוכנים הגיעו להחלטה: מי הציע, מי התנגד, מי תיקן.</p></div>
@@ -347,6 +351,18 @@ footer p{max-width:68ch}
   <p class="lead">כל שורה היא קובץ או תיקייה. מה שמסומן בתג "נבדק אוטומטית" נבדק בבודק העצמי, והשאר נבדק בקריאה. לחיצה על קובץ מובילה להסבר עליו בסעיף 6.</p>
   <div class="dg" id="dg-root"></div>
   <p class="hint">בתיקיות של השלבים יש קובצי תבנית לכל קובץ: ממלאים אותם.</p>
+  <h3 class="fold-h">מה כל תיקייה עושה</h3>
+  <ol class="folds">
+    <li><span class="k" dir="ltr">README.md</span> (בשורש הריפו) - הדף הראשון שרואים. מחליפים את ה-README של התבנית בקצר: מה בניתם, באיזה כלי, ואיך מריצים (3 עד 5 שורות).</li>
+    <li><span class="k" dir="ltr">your_solution/</span> - כל מה שאתם מגישים. הכול נמצא בתוך התיקייה הזאת, ולא בשורש הריפו.</li>
+    <li><span class="k" dir="ltr">your_solution/stage1-single-agent/</span> - שלב 1: הפרומפט של הסוכן היחיד (<span class="k" dir="ltr">prompt.md</span>) ויומן הכשלים שלו (<span class="k" dir="ltr">failure-log.md</span>, לפחות 3 כשלים עם ציטוט).</li>
+    <li><span class="k" dir="ltr">your_solution/stage2-team-design/</span> - שלב 2: תכנון הצוות. טבלת התפקידים והנימוקים (<span class="k" dir="ltr">roles.md</span>) ודיאגרמת הצוות (<span class="k" dir="ltr">team-diagram.md</span> או תמונה).</li>
+    <li><span class="k" dir="ltr">your_solution/stage3-agents/</span> - שלב 3: תיקייה לכל סוכן, בשם הסוכן. בכל אחת: <span class="k" dir="ltr">agent.md</span> (ההגדרה), <span class="k" dir="ltr">test_input.json</span> ו-<span class="k" dir="ltr">test_output.json</span> (בדיקה בודדת).</li>
+    <li><span class="k" dir="ltr">your_solution/stage3-agents/_example-agent/</span> - דוגמה לפורמט בלבד (סוכן מזג אוויר שהמצאנו). מעתיקים ממנה, ומוחקים או משאירים: תיקיות שמתחילות ב-<span class="k" dir="ltr">_</span> לא נספרות כסוכנים.</li>
+    <li><span class="k" dir="ltr">your_solution/stage4-travel-agent/</span> - שלב 4: סוכן הנסיעות. ההגדרה (<span class="k" dir="ltr">travel-agent.md</span>), תרשים הזרימה (<span class="k" dir="ltr">flow.md</span>) וכללי העצירה, הפסילה והפנייה לאדם (<span class="k" dir="ltr">rules.md</span>).</li>
+    <li><span class="k" dir="ltr">your_solution/outputs/</span> - התוצאות של הצוות על ארבעת התרחישים: <span class="k" dir="ltr">trip_plan_s1..s4.json</span> ו-<span class="k" dir="ltr">trace_s1..s4.json</span>, 8 קבצים. זו התיקייה היחידה שהבודק העצמי בודק אוטומטית.</li>
+    <li><span class="k" dir="ltr">your_solution/yourProjectCode/</span> - הקוד וההגדרות שכתבתם, כך שאפשר להריץ אותם. כוללת <span class="k" dir="ltr">README.md</span> (איך מריצים) ו-<span class="k" dir="ltr">.env.example</span> (שמות המפתחות בלי הערכים). בלי <span class="k" dir="ltr">.env</span> אמיתי.</li>
+  </ol>
 </div></section>
 <div class="wrap"><nav class="toc" aria-label="תוכן העניינים">
   <a href="#submit">מה מגישים</a><a href="#map">מפת התוכנית</a><a href="#live">דוגמה חיה</a><a href="#budget">תקציב</a><a href="#infeasible">כשאי אפשר</a><a href="#trace">יומן הריצה</a><a href="#grounding">מזהים</a><a href="#files">מה כל קובץ</a>
