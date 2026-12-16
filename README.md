@@ -116,7 +116,7 @@ Quests/
 └── Quest 4/
     ├── Stage 1/   ← starter kit, task brief and background guide for Quest #04, Part A
     └── Stage 2/   ← starter kit, task brief and background guide for Quest #04, Part B
-└── AcademyQuest2 - Agents/   ← The Trip Quest: template repo (travel world, scenarios, self-check)
+└── AcademyQuest2_Agents/   ← The Trip Quest: template repo (travel world, scenarios, self-check)
 ```
 
 Additional Quests and stages will be added here over time.
