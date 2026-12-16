@@ -349,7 +349,7 @@ footer p{max-width:68ch}
   <p class="hint">בתיקיות של השלבים יש קובצי תבנית לכל קובץ: ממלאים אותם.</p>
 </div></section>
 <div class="wrap"><nav class="toc" aria-label="תוכן העניינים">
-  <a href="#submit">מה מגישים</a><a href="#map">מפת התוכנית</a><a href="#live">דוגמה חיה</a><a href="#budget">תקציב</a><a href="#infeasible">כשאי אפשר</a><a href="#trace">יומן הריצה</a><a href="#files">מה כל קובץ</a>
+  <a href="#submit">מה מגישים</a><a href="#map">מפת התוכנית</a><a href="#live">דוגמה חיה</a><a href="#budget">תקציב</a><a href="#infeasible">כשאי אפשר</a><a href="#trace">יומן הריצה</a><a href="#grounding">מזהים</a><a href="#files">מה כל קובץ</a>
 </nav></div>
 
 <section id="map" aria-labelledby="h-map"><div class="wrap">
@@ -468,6 +468,13 @@ footer p{max-width:68ch}
   <details><summary>הצגת ה-JSON של היומן <span class="k">example_trace.json</span></summary><pre class="code" id="trace-code" dir="ltr"></pre></details>
 </div></section>
 
+<section id="grounding" aria-labelledby="h-grounding"><div class="wrap">
+  <h2 id="h-grounding"><span class="num" aria-hidden="true">!</span>כל מזהה חייב להופיע בחבילת הנתונים</h2>
+  <p class="lead">לכל טיסה, מלון ופעילות בחבילה יש קוד ייחודי, למשל <span class="k" dir="ltr">T-ETH-B1</span> (תחבורה), <span class="k" dir="ltr">H-ETH-1</span> (מלון) ו-<span class="k" dir="ltr">A-ETH-06</span> (פעילות). בתוכנית מציינים כל פריט לפי הקוד שלו, והצוות רשאי להשתמש רק בקודים שקיימים בקבצי הנתונים.</p>
+  <p><b>למה?</b> מודלי שפה נוטים להמציא פרטים שנשמעים אמינים: מלון שלא קיים, פעילות שלא בחבילה, מחיר שהוא ניחוש. זה נקרא הזיה (hallucination). כשכל פריט חייב להיות מזהה אמיתי, אפשר לבדוק אוטומטית שהכול אמיתי.</p>
+  <p><b>איך נבדק?</b> הבודק העצמי מחפש כל קוד בתוכנית בתוך הקבצים. קוד שלא נמצא, למשל <span class="k" dir="ltr">A-ATH-77</span>, נחשב שגיאה, גם אם התוכנית נשמעת הגיונית.</p>
+  <p><b>מה עושים עם זה?</b> נותנים לכל סוכן שבוחר פריטים את קבצי הנתונים, ומגדירים לו בסעיף "מה אסור לו (גבולות - Guardrails)": לא ממציא פעילויות, מלונות או מחירים שלא בחבילה.</p>
+</div></section>
 <section id="files" aria-labelledby="h-files"><div class="wrap">
   <h2 id="h-files"><span class="num" aria-hidden="true">6</span>מה כל קובץ בתיקייה הזאת</h2>
   <p class="lead">הקבצים שבתיקייה <span class="k">output-format/</span>, קובצי התבנית שבתיקיות השלבים, והקבצים שאתם יוצרים. אפשר גם לחפש קובץ בעזרת הקפטן בראש הדף.</p>
